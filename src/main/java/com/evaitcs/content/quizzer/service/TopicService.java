@@ -15,6 +15,7 @@ import xyz.catuns.spring.base.dto.PageList;
 
 @Service
 public class TopicService {
+
   private static final TopicMapper mapper = TopicMapper.INSTANCE;
   private final TopicRepository repository;
 
