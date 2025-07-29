@@ -1,0 +1,9 @@
+spring:
+  sql:
+    init:
+      mode: always
+  jpa:
+    hibernate:
+      defer-datasource-initialization: true
+      ddl-auto: create
+
