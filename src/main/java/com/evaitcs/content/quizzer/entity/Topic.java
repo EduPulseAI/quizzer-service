@@ -26,4 +26,11 @@ public class Topic {
           inverseJoinColumns = @JoinColumn(name = "question_id")
   )
   private final List<Question> questions = new ArrayList<>();
+
+  public Topic(String title) {
+    this.title = title;
+  }
+
+  public Topic() {
+  }
 }
