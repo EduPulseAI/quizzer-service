@@ -3,8 +3,8 @@ package com.evaitcs.content.quizzer.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import static jakarta.persistence.CascadeType.*;
 
@@ -25,7 +25,7 @@ public class Topic {
           joinColumns = @JoinColumn(name = "topic_id"),
           inverseJoinColumns = @JoinColumn(name = "question_id")
   )
-  private final List<Question> questions = new ArrayList<>();
+  private final Set<Question> questions = new HashSet<>();
 
   public Topic(String title) {
     this.title = title;

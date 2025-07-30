@@ -23,6 +23,13 @@ public class QuestionOption {
   @JoinColumn(name = "question_id")
   private Question question;
 
+  public QuestionOption(String value) {
+    this.value = value;
+  }
+
+  public QuestionOption() {
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -34,5 +41,10 @@ public class QuestionOption {
   @Override
   public int hashCode() {
     return Objects.hash(value, question);
+  }
+
+  @Override
+  public String toString() {
+    return "QuestionOption{'" + value + '\'' + '}';
   }
 }

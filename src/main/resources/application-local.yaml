@@ -1,9 +1,10 @@
 spring:
   sql:
     init:
+      mode: always
       data-locations: classpath:db/local_data.sql
   jpa:
     hibernate:
-      defer-datasource-initialization: true
       ddl-auto: create-drop
+    defer-datasource-initialization: true
 

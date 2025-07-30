@@ -1,5 +1,6 @@
 package com.evaitcs.content.quizzer.controller;
 
+import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
 import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
@@ -12,6 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import xyz.catuns.spring.base.dto.PageList;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/questions")
@@ -50,6 +54,36 @@ public class QuestionController {
           @Valid @RequestBody QuestionCreation questionCreation
   ){
       QuestionDetails question = questionService.createQuestion(questionCreation);
+      return ResponseEntity.status(HttpStatus.CREATED).body(question);
+  }
+
+  @PostMapping("/batch")
+  @Operation(
+          summary = "Create batch Question",
+          description = "REST API to create a question")
+  @ApiResponse(
+          responseCode = "201",
+          description = "HTTP Status CREATED")
+  public ResponseEntity<List<QuestionDetails>> createQuestion(
+          @Valid @RequestBody Map<String ,List<BatchQuestionCreation>> questionCreation
+  ){
+      List<QuestionDetails> question = questionService.createQuestionBatch(questionCreation);
+      return ResponseEntity.status(HttpStatus.CREATED).body(question);
+  }
+
+  @PostMapping("/batch/{topic}")
+  @Operation(
+          summary = "Create batch Question",
+          description = "REST API to create a question")
+  @ApiResponse(
+          responseCode = "201",
+          description = "HTTP Status CREATED")
+  public ResponseEntity<List<QuestionDetails>> createQuestion(
+          @PathVariable("topic") String topic,
+          @Valid @RequestBody List<BatchQuestionCreation> questionCreationList
+  ){
+      Map<String ,List<BatchQuestionCreation>> batch = Map.of(topic, questionCreationList);
+      List<QuestionDetails> question = questionService.createQuestionBatch(batch);
       return ResponseEntity.status(HttpStatus.CREATED).body(question);
   }
 
