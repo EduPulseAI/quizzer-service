@@ -14,6 +14,7 @@ import org.mapstruct.factory.Mappers;
 import xyz.catuns.spring.base.mapper.EntityMapper;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -48,6 +49,6 @@ public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, 
     default QuestionCreation toCreation(String topic, BatchQuestionCreation c) {
         String answer = c.options().get(c.correct());
         return new QuestionCreation(topic, c.question(), answer, c.options());
-
     }
+
 }

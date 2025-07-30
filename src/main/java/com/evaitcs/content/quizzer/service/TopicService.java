@@ -27,7 +27,9 @@ public class TopicService {
   }
 
   public PageList<TopicDetails> getAllTopics() {
-    List<TopicDetails> all = repository.findQuestionsCountPerTopic();
+    List<TopicDetails> all = repository.findQuestionsCountPerTopic()
+      .stream().filter(t -> t.questions() > 0L)
+      .toList();
     return PageList.map(all);
   }
 

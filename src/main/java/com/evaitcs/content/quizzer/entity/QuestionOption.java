@@ -32,6 +32,13 @@ public class QuestionOption {
   public QuestionOption() {
   }
 
+  @Transient
+  private boolean correct;
+
+  public boolean isCorrect() {
+    return question.getAnswer().equals(this);
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;

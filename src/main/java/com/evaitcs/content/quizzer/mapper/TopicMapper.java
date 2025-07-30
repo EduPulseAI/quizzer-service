@@ -21,14 +21,12 @@ public interface TopicMapper extends EntityMapper<Topic, TopicDetails, TopicCrea
   TopicMapper INSTANCE = Mappers.getMapper(TopicMapper.class);
 
   @Override
-  @Mapping(target = "questions", source = "questions", qualifiedByName = "questionToString")
+  @Mapping(target = "questions", source = "questions", qualifiedByName = "questionsCount")
   TopicDetails toDetails(Topic entity);
 
-  @Named("questionToString")
-  default Set<String> questionToString(Set<Question> questions) {
-    return questions.stream()
-      .map(Question::getQuestion)
-      .collect(Collectors.toSet());
+  @Named("questionsCount")
+  default Long questionsCount(Set<Question> questions) {
+    return (long) questions.size();
   }
 
   @Override

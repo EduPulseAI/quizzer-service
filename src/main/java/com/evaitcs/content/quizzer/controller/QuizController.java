@@ -22,6 +22,7 @@ public class QuizController {
   public QuizController(QuizService quizService) {
       this.quizService = quizService;
   }
+
   @GetMapping("")
   @Operation(
           summary = "Get All Quizzes",
@@ -50,6 +51,20 @@ public class QuizController {
   ){
       QuizDetails quiz = quizService.createQuiz(quizCreation);
       return ResponseEntity.status(HttpStatus.CREATED).body(quiz);
+  }
+
+  @GetMapping("/{quizId}")
+  @Operation(
+          summary = "Get Quiz",
+          description = "REST API to get Quiz")
+  @ApiResponse(
+          responseCode = "200",
+          description = "HTTP Status OK")
+  public ResponseEntity<QuizDetails> getQuiz(
+          @PathVariable("quizId") Long id
+  ) {
+      QuizDetails quiz = quizService.getQuiz(id);
+      return ResponseEntity.status(HttpStatus.OK).body(quiz);
   }
 
   @PutMapping("/{quizId}")
