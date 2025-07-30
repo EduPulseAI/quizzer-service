@@ -2,6 +2,7 @@ package com.evaitcs.content.quizzer.entity;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +12,7 @@ import java.util.Set;
 
 import static jakarta.persistence.CascadeType.*;
 
-@Getter
+@Data
 @Entity
 @Table(name = "questions")
 public class Question {
@@ -21,7 +22,6 @@ public class Question {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Setter
   @Column(name = "question", nullable = false)
   private String question;
 

@@ -11,7 +11,6 @@ import com.evaitcs.content.quizzer.mapper.QuestionMapper;
 import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -19,10 +18,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import xyz.catuns.spring.base.dto.PageList;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -70,14 +66,22 @@ public class QuestionService {
         repository.deleteById(id);
     }
 
-    public List<QuestionDetails> createQuestionBatch(Map<String, List<BatchQuestionCreation>> batch) {
-        return batch.entrySet().stream()
+    public Map<String, Integer> createQuestionBatch(Map<String, List<BatchQuestionCreation>> batch) {
+        List<QuestionDetails> questions = batch.entrySet().stream()
                 .flatMap(this::mapToQuestionCreation)
                 .map(this::mapToQuestion)
                 .map(this::saveQuestion)
                 .filter(Objects::nonNull)
                 .map(mapper::toDetails)
                 .toList();
+
+        return questions.stream()
+                .flatMap(question -> question.topics().stream())
+                .collect(Collectors.toMap(
+                        topic -> topic,
+                        topic -> 1,
+                        Integer::sum
+                ));
     }
 
     private Stream<QuestionCreation> mapToQuestionCreation(Map.Entry<String, List<BatchQuestionCreation>> entry) {
@@ -103,9 +107,10 @@ public class QuestionService {
                 .collect(Collectors.toSet());
 
         Question question = new Question();
+        question.setQuestion(creation.question());
+        question.setAnswer(creation.answer());
         question.addOptions(options);
         question.addTopic(topic);
-        question.setAnswer(creation.answer());
 
         return question;
     }

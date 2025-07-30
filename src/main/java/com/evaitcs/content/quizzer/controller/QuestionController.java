@@ -64,10 +64,10 @@ public class QuestionController {
   @ApiResponse(
           responseCode = "201",
           description = "HTTP Status CREATED")
-  public ResponseEntity<List<QuestionDetails>> createQuestion(
-          @Valid @RequestBody Map<String ,List<BatchQuestionCreation>> questionCreation
+  public ResponseEntity<Map<String, Integer>> createQuestion(
+          @RequestBody Map<String ,List<BatchQuestionCreation>> questionCreation
   ){
-      List<QuestionDetails> question = questionService.createQuestionBatch(questionCreation);
+      Map<String, Integer> question = questionService.createQuestionBatch(questionCreation);
       return ResponseEntity.status(HttpStatus.CREATED).body(question);
   }
 
@@ -78,12 +78,12 @@ public class QuestionController {
   @ApiResponse(
           responseCode = "201",
           description = "HTTP Status CREATED")
-  public ResponseEntity<List<QuestionDetails>> createQuestion(
+  public ResponseEntity<Map<String, Integer>> createQuestion(
           @PathVariable("topic") String topic,
           @Valid @RequestBody List<BatchQuestionCreation> questionCreationList
   ){
       Map<String ,List<BatchQuestionCreation>> batch = Map.of(topic, questionCreationList);
-      List<QuestionDetails> question = questionService.createQuestionBatch(batch);
+      Map<String, Integer> question = questionService.createQuestionBatch(batch);
       return ResponseEntity.status(HttpStatus.CREATED).body(question);
   }
 
