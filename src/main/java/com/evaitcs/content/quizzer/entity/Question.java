@@ -1,6 +1,9 @@
 package com.evaitcs.content.quizzer.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -10,6 +13,7 @@ import java.util.Set;
 public class Question {
 
   @Id
+  @Setter(value = AccessLevel.NONE)
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
@@ -17,7 +21,8 @@ public class Question {
   private String question;
 
   @OneToMany(mappedBy = "question", cascade = {CascadeType.ALL})
-  private final Set<QuestionOption> questionOptions = new HashSet<>();
+  private final Set<QuestionOption> options = new HashSet<>();
+
 
 
 }

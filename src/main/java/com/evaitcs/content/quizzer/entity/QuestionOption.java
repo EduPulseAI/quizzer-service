@@ -3,6 +3,8 @@ package com.evaitcs.content.quizzer.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.Objects;
+
 import static jakarta.persistence.CascadeType.*;
 
 @Data
@@ -20,4 +22,17 @@ public class QuestionOption {
   @ManyToOne(cascade = {PERSIST, DETACH, REFRESH, MERGE})
   @JoinColumn(name = "question_id")
   private Question question;
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    QuestionOption that = (QuestionOption) o;
+    return Objects.equals(value, that.value) && Objects.equals(question, that.question);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(value, question);
+  }
 }

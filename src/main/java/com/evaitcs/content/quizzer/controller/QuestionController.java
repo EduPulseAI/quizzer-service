@@ -1,0 +1,84 @@
+package com.evaitcs.content.quizzer.controller;
+
+import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
+import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
+import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
+import com.evaitcs.content.quizzer.service.QuestionService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import xyz.catuns.spring.base.dto.PageList;
+
+@RestController
+@RequestMapping("/api/questions")
+public class QuestionController {
+
+  private final QuestionService questionService;
+
+  public QuestionController(QuestionService questionService) {
+      this.questionService = questionService;
+  }
+  @GetMapping("")
+  @Operation(
+          summary = "Get All Questions",
+          description = "REST API to fetch questions")
+  @ApiResponse(
+          responseCode = "200",
+          description = "HTTP Status OK")
+  public ResponseEntity<PageList<QuestionDetails>> getAllQuestions(
+          @RequestParam(defaultValue = "0") int page,
+          @RequestParam(defaultValue = "20") int size,
+          @RequestParam(required = false) String topic
+  ){
+      PageRequest pageRequest = PageRequest.of(page, size);
+      PageList<QuestionDetails> questions = questionService.getAllQuestions(pageRequest);
+      return ResponseEntity.status(HttpStatus.OK).body(questions);
+  }
+
+  @PostMapping("")
+  @Operation(
+          summary = "Create Question",
+          description = "REST API to create a question")
+  @ApiResponse(
+          responseCode = "201",
+          description = "HTTP Status CREATED")
+  public ResponseEntity<QuestionDetails> createQuestion(
+          @Valid @RequestBody QuestionCreation questionCreation
+  ){
+      QuestionDetails question = questionService.createQuestion(questionCreation);
+      return ResponseEntity.status(HttpStatus.CREATED).body(question);
+  }
+
+  @PutMapping("/{questionId}")
+  @Operation(
+          summary = "Edit Question",
+          description = "REST API to edit existing question")
+  @ApiResponse(
+          responseCode = "200",
+          description = "HTTP Status OK")
+  public ResponseEntity<QuestionDetails> editQuestion(
+          @PathVariable("questionId") Long questionId,
+          @RequestBody QuestionEdit questionEdit
+  ){
+      QuestionDetails editedQuestion = questionService.editQuestion(questionId, questionEdit);
+      return ResponseEntity.status(HttpStatus.OK).body(editedQuestion);
+  }
+
+  @DeleteMapping("/{questionId}")
+  @Operation(
+          summary = "Disable Question",
+          description = "REST API to disable a question")
+  @ApiResponse(
+          responseCode = "204",
+          description = "HTTP Status NO CONTENT")
+  public ResponseEntity<Void> disableQuestion(
+          @PathVariable("questionId") Long questionId
+  ){
+      questionService.disableQuestion(questionId);
+      return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+  }
+}
