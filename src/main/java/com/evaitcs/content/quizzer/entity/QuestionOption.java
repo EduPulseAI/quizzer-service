@@ -1,5 +1,6 @@
 package com.evaitcs.content.quizzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,6 +20,7 @@ public class QuestionOption {
   @Column(name = "value", nullable = false)
   private String value;
 
+  @JsonIgnore
   @ManyToOne(cascade = {PERSIST, DETACH, REFRESH, MERGE})
   @JoinColumn(name = "question_id")
   private Question question;

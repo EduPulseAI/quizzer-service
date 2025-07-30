@@ -6,6 +6,7 @@ import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
 import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.QuestionOption;
+import com.evaitcs.content.quizzer.entity.Topic;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -33,8 +34,16 @@ public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, 
     }
 
     @Override
+    @Mapping(target = "answerId", source = "answer.id")
+    @Mapping(target = "topics", source = "topics", qualifiedByName = "topicToString")
     QuestionDetails toDetails(Question entity);
 
+    @Named("topicToString")
+    default Set<String> topicToString(Set<Topic> topics) {
+        return topics.stream()
+                .map(Topic::getTitle)
+                .collect(Collectors.toSet());
+    }
 
     default QuestionCreation toCreation(String topic, BatchQuestionCreation c) {
         String answer = c.options().get(c.correct());
