@@ -1,0 +1,87 @@
+{
+  "Java Basics": [
+    {
+      "question": "What is the size of an int in Java?",
+      "options": ["2 bytes", "4 bytes", "8 bytes", "Depends on the system"],
+      "correct": 1
+    },
+    {
+      "question": "Which keyword is used to create an object in Java?",
+      "options": ["class", "object", "new", "this"],
+      "correct": 2
+    },
+    {
+      "question": "What is the default value of a boolean variable?",
+      "options": ["true", "false", "0", "null"],
+      "correct": 1
+    }
+  ],
+  "OOP Concepts": [
+    {
+      "question": "Which principle of OOP refers to hiding internal details?",
+      "options": ["Abstraction", "Encapsulation", "Inheritance", "Polymorphism"],
+      "correct": 1
+    },
+    {
+      "question": "What is the process of creating a subclass from a parent class?",
+      "options": ["Polymorphism", "Encapsulation", "Inheritance", "Abstraction"],
+      "correct": 2
+    },
+    {
+      "question": "Which keyword is used to inherit a class in Java?",
+      "options": ["implements", "inherits", "extends", "super"],
+      "correct": 2
+    }
+  ],
+  "Exception Handling": [
+    {
+      "question": "Which exception is thrown when a null object is accessed?",
+      "options": ["IOException", "NullPointerException", "ArrayIndexOutOfBoundsException", "IllegalArgumentException"],
+      "correct": 1
+    },
+    {
+      "question": "Which block is always executed whether an exception is handled or not?",
+      "options": ["try", "catch", "throw", "finally"],
+      "correct": 3
+    },
+    {
+      "question": "Which keyword is used to manually throw an exception?",
+      "options": ["throws", "throw", "catch", "final"],
+      "correct": 1
+    }
+  ],
+  "Java Collections": [
+    {
+      "question": "Which collection class does not allow duplicate elements?",
+      "options": ["ArrayList", "LinkedList", "HashSet", "Vector"],
+      "correct": 2
+    },
+    {
+      "question": "Which interface provides the foundation for List, Set, and Queue?",
+      "options": ["Map", "Collections", "Iterable", "Collection"],
+      "correct": 3
+    },
+    {
+      "question": "Which List implementation maintains insertion order?",
+      "options": ["HashSet", "ArrayList", "TreeSet", "PriorityQueue"],
+      "correct": 1
+    }
+  ],
+  "Java Keywords": [
+    {
+      "question": "Which keyword prevents a method from being overridden?",
+      "options": ["static", "final", "abstract", "private"],
+      "correct": 1
+    },
+    {
+      "question": "Which keyword is used to define a constant in Java?",
+      "options": ["const", "static", "final", "immutable"],
+      "correct": 2
+    },
+    {
+      "question": "Which keyword is used to refer to the current instance of a class?",
+      "options": ["self", "current", "this", "instance"],
+      "correct": 2
+    }
+  ]
+}

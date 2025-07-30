@@ -13,6 +13,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import xyz.catuns.spring.base.dto.PageList;
 
+import java.util.Collection;
+import java.util.List;
+
 @Service
 public class TopicService {
 
@@ -23,9 +26,9 @@ public class TopicService {
     this.repository = repository;
   }
 
-  public PageList<TopicDetails> getAllTopics(PageRequest pageRequest) {
-    Page<Topic> all = repository.findAll(pageRequest);
-    return mapper.toPageList(all);
+  public PageList<TopicDetails> getAllTopics() {
+    List<TopicDetails> all = repository.findQuestionsCountPerTopic();
+    return PageList.map(all);
   }
 
   public TopicDetails createTopic(@Valid TopicCreation topicCreation) {

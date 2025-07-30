@@ -30,11 +30,8 @@ public class TopicController {
           responseCode = "200",
           description = "HTTP Status OK")
   public ResponseEntity<PageList<TopicDetails>> getAllTopics(
-          @RequestParam(defaultValue = "0") int page,
-          @RequestParam(defaultValue = "20") int size
   ){
-      PageRequest pageRequest = PageRequest.of(page, size);
-      PageList<TopicDetails> topics = topicService.getAllTopics(pageRequest);
+      PageList<TopicDetails> topics = topicService.getAllTopics();
       return ResponseEntity.status(HttpStatus.OK).body(topics);
   }
 

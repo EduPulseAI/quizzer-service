@@ -1,11 +1,9 @@
 package com.evaitcs.content.quizzer.dto.topic;
 
-import com.evaitcs.content.quizzer.entity.Question;
-
-import java.util.List;
+import java.util.Set;
 
 public record TopicDetails(
   String title,
-  List<Question> questions
+  Long questions
 ) {
 }

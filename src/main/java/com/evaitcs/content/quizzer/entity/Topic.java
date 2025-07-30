@@ -20,11 +20,7 @@ public class Topic {
   @Column(name = "title", nullable = false, unique = true)
   private String title;
 
-  @ManyToMany(cascade = {PERSIST, DETACH, REFRESH, MERGE})
-  @JoinTable(name = "topic_questions",
-          joinColumns = @JoinColumn(name = "topic_id"),
-          inverseJoinColumns = @JoinColumn(name = "question_id")
-  )
+  @ManyToMany(mappedBy = "topics")
   private final Set<Question> questions = new HashSet<>();
 
   public Topic(String title) {
