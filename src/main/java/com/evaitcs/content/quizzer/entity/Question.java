@@ -5,10 +5,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 import static jakarta.persistence.CascadeType.*;
 
@@ -44,9 +41,7 @@ public class Question {
   }
 
   public void addOption(String value) {
-    QuestionOption o = new QuestionOption(value);
-    o.setQuestion(this);
-    addOption(o);
+    addOption(new QuestionOption(value));
   }
 
   public void addOption(QuestionOption option) {
@@ -58,14 +53,26 @@ public class Question {
     this.topics.addAll(List.of(topics));
   }
 
-  public void setAnswer(String answer) {
-    if (this.answer != null) {
-      this.options.remove(this.answer);
+  public void setAnswer(String answerValue) {
+
+    Optional<QuestionOption> first = this.options.stream()
+      .filter(o -> o.getValue().equals(answerValue))
+      .findFirst();
+
+    if (first.isEmpty()) {
+        QuestionOption option = new QuestionOption(answerValue);
+        this.addOption(option);
+        this.answer = option;
+        return;
     }
 
-    QuestionOption option = new QuestionOption(answer);
-    this.answer = option;
-    addOption(option);
+    first.ifPresent(option -> {
+      this.answer = option;
+    });
+  }
+
+  public void removeOption(QuestionOption option) {
+    this.options.remove(option);
   }
 
   @Override
