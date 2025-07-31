@@ -26,7 +26,9 @@ public class QuestionController {
   public QuestionController(QuestionService questionService) {
       this.questionService = questionService;
   }
-  @GetMapping("")
+
+
+  @GetMapping("/page")
   @Operation(
           summary = "Get All Questions",
           description = "REST API to fetch questions")
@@ -40,6 +42,18 @@ public class QuestionController {
   ){
       PageRequest pageRequest = PageRequest.of(page, size);
       PageList<QuestionDetails> questions = questionService.getAllQuestions(pageRequest);
+      return ResponseEntity.status(HttpStatus.OK).body(questions);
+  }
+
+  @GetMapping("")
+  @Operation(
+          summary = "Get All Questions",
+          description = "REST API to fetch questions")
+  @ApiResponse(
+          responseCode = "200",
+          description = "HTTP Status OK")
+  public ResponseEntity<List<QuestionDetails>> getAllQuestions() {
+      List<QuestionDetails> questions = questionService.getAll();
       return ResponseEntity.status(HttpStatus.OK).body(questions);
   }
 

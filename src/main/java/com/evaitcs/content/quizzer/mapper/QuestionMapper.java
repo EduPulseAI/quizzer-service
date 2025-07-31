@@ -8,11 +8,11 @@ import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.Topic;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 import org.mapstruct.factory.Mappers;
 import xyz.catuns.spring.base.mapper.EntityMapper;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -36,12 +36,19 @@ public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, 
 
     @Override
     @Mapping(target = "answerId", source = "answer.id")
-    @Mapping(target = "topics", source = "topics")
+    @Mapping(target = "topics", source = "topics", qualifiedByName = "topicToTitle")
     QuestionDetails toDetails(Question entity);
 
-
-    default String topicToString(Topic topic) {
-        return topic.getTitle();
+    @Named("topicToTitle")
+    default List<String> topicToTitle(Set<Topic> topics) {
+        if (topics == null) {
+            return Collections.emptyList();
+        }
+        synchronized (topics) {
+            return (new HashSet<>(topics)).stream()
+                    .map(Topic::getTitle)
+                    .toList();
+        }
     }
 
     default QuestionCreation toCreation(String topic, BatchQuestionCreation c) {

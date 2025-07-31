@@ -7,8 +7,8 @@ import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static jakarta.persistence.CascadeType.*;
 
@@ -48,13 +48,10 @@ public class Question {
     o.setQuestion(this);
     addOption(o);
   }
+
   public void addOption(QuestionOption option) {
     option.setQuestion(this);
     this.options.add(option);
-  }
-
-  public void removeOption(String value) {
-
   }
 
   public void addTopic(Topic... topics) {
@@ -72,10 +69,22 @@ public class Question {
   }
 
   @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    Question question1 = (Question) o;
+    return Objects.equals(id, question1.id) && Objects.equals(question, question1.question) && Objects.equals(options, question1.options) && Objects.equals(answer, question1.answer);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(id, question, options, answer);
+  }
+
+  @Override
   public String toString() {
     return "Question{" +
-      "answer=" + answer +
-      ", id=" + id +
+      "id=" + id +
       ", question='" + question + '\'' +
       ", options=" + options.size() +
       ", topics=" + topics.size() +
