@@ -5,6 +5,7 @@ import com.evaitcs.content.quizzer.dto.quiz.QuizDetails;
 import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.QuestionPosition;
 import com.evaitcs.content.quizzer.entity.Quiz;
+import com.evaitcs.content.quizzer.exception.QuizNotFoundException;
 import com.evaitcs.content.quizzer.mapper.QuizMapper;
 import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.QuizRepository;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import xyz.catuns.spring.base.dto.PageList;
 import xyz.catuns.spring.base.service.JpaCrudService;
@@ -23,10 +25,11 @@ import java.util.List;
 public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
 
     private final static QuizMapper mapper = QuizMapper.INSTANCE;
+    private final QuizRepository repository;
     private final QuestionRepository questionRepository;
 
     public QuizService(QuizRepository repository, QuestionRepository questionRepository) {
-        super(repository);
+        this.repository = repository;
         this.questionRepository = questionRepository;
     }
 
@@ -61,10 +64,21 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
     }
 
     @Override
+    protected JpaRepository<Quiz, Long> getRepository() {
+        return this.repository;
+    }
+
+    @Override
     public <C> QuizDetails create(C creation) {
         if (creation instanceof QuizCreation) {
             return createQuiz((QuizCreation) creation);
         }
         return null;
+    }
+
+    public QuizDetails getQuiz(Long id) {
+        Quiz quiz = repository.findByIdWithQuestions(id)
+                .orElseThrow(() -> new QuizNotFoundException(id));
+        return mapper.toDetails(quiz);
     }
 }

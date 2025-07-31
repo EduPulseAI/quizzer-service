@@ -63,7 +63,7 @@ public class QuizController {
   public ResponseEntity<QuizDetails> getQuiz(
           @PathVariable("quizId") Long id
   ) {
-      QuizDetails quiz = quizService.getOne(id);
+      QuizDetails quiz = quizService.getQuiz(id);
       return ResponseEntity.status(HttpStatus.OK).body(quiz);
   }
 

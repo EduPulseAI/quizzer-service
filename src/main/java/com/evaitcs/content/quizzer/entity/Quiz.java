@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import static jakarta.persistence.CascadeType.*;
 
@@ -27,11 +28,32 @@ public class Quiz {
   private final List<QuizResponse> responses = new ArrayList<>();
 
   public Quiz(List<QuestionPosition> questions) {
-    this.questions.addAll(0, questions);
+    this.setQuestions(questions);
+  }
+
+  public void setQuestions(List<QuestionPosition> questions) {
+    this.questions.clear();;
+    questions.forEach(q -> {
+        q.setQuiz(this);
+        this.questions.add(q);
+      });
   }
 
   public Quiz() {
     this(new ArrayList<>());
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    Quiz quiz = (Quiz) o;
+    return Objects.equals(id, quiz.id) && Objects.equals(topic, quiz.topic);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(id, topic);
   }
 
   @Override

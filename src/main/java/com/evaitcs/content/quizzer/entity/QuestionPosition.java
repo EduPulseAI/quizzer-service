@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import static jakarta.persistence.CascadeType.*;
 
+@Setter
 @Getter
 @Entity
 @Table(name = "quiz_questions")
@@ -17,11 +18,10 @@ public class QuestionPosition {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Setter
-  @OneToOne
+  @ManyToOne
+  @JoinColumn(name = "question_id")
   private Question question;
 
-  @Setter
   @Column(name = "position", nullable = false)
   private Integer position;
 
@@ -37,5 +37,13 @@ public class QuestionPosition {
   public QuestionPosition() {
   }
 
+  @Override
+  public String toString() {
 
+    return "QuestionPosition{" +
+      "id=" + id +
+      ", position=" + position +
+      ", question=" +  (question != null ? question.getId() : null) +
+      '}';
+  }
 }
