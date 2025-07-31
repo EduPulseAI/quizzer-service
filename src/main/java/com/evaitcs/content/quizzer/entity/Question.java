@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static jakarta.persistence.CascadeType.*;
 
@@ -24,8 +25,7 @@ public class Question {
   @Column(name = "question", nullable = false)
   private String question;
 
-  @OneToMany(mappedBy = "question", fetch = FetchType.EAGER,
-    cascade = CascadeType.ALL, orphanRemoval = true)
+  @OneToMany(mappedBy = "question", fetch = FetchType.EAGER, cascade = ALL, orphanRemoval = true)
   private final Set<QuestionOption> options = new HashSet<>();
 
   @OneToOne(cascade = CascadeType.ALL)
@@ -39,9 +39,22 @@ public class Question {
 
 
   public void setOptions(List<String> options) {
-    options.stream()
-      .map(QuestionOption::new)
-      .forEach(this.options::add);
+    this.options.clear();
+    options.forEach(this::addOption);
+  }
+
+  public void addOption(String value) {
+    QuestionOption o = new QuestionOption(value);
+    o.setQuestion(this);
+    addOption(o);
+  }
+  public void addOption(QuestionOption option) {
+    option.setQuestion(this);
+    this.options.add(option);
+  }
+
+  public void removeOption(String value) {
+
   }
 
   public void addTopic(Topic... topics) {
@@ -49,13 +62,13 @@ public class Question {
   }
 
   public void setAnswer(String answer) {
-
-    QuestionOption option = new QuestionOption(answer);
     if (this.answer != null) {
       this.options.remove(this.answer);
     }
+
+    QuestionOption option = new QuestionOption(answer);
     this.answer = option;
-    this.options.add(option);
+    addOption(option);
   }
 
   @Override

@@ -37,12 +37,12 @@ public class QuestionOption {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     QuestionOption that = (QuestionOption) o;
-    return Objects.equals(value, that.value) && Objects.equals(question, that.question);
+    return Objects.equals(value, that.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, question);
+    return Objects.hash(value);
   }
 
   @Override

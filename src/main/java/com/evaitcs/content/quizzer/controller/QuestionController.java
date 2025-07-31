@@ -53,7 +53,7 @@ public class QuestionController {
   public ResponseEntity<QuestionDetails> createQuestion(
           @Valid @RequestBody QuestionCreation questionCreation
   ){
-      QuestionDetails question = questionService.createQuestion(questionCreation);
+      QuestionDetails question = questionService.create(questionCreation);
       return ResponseEntity.status(HttpStatus.CREATED).body(question);
   }
 
@@ -98,7 +98,7 @@ public class QuestionController {
           @PathVariable("questionId") Long questionId,
           @RequestBody QuestionEdit questionEdit
   ){
-      QuestionDetails editedQuestion = questionService.editQuestion(questionId, questionEdit);
+      QuestionDetails editedQuestion = questionService.edit(questionId, questionEdit);
       return ResponseEntity.status(HttpStatus.OK).body(editedQuestion);
   }
 
@@ -112,7 +112,7 @@ public class QuestionController {
   public ResponseEntity<Void> disableQuestion(
           @PathVariable("questionId") Long questionId
   ){
-      questionService.disableQuestion(questionId);
+      questionService.delete(questionId);
       return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
   }
 }

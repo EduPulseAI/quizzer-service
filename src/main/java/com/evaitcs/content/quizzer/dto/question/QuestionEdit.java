@@ -1,4 +1,6 @@
 package com.evaitcs.content.quizzer.dto.question;
 
-public record QuestionEdit() {
+public record QuestionEdit(
+  String question
+) {
 }
