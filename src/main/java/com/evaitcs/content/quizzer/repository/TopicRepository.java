@@ -1,6 +1,7 @@
 package com.evaitcs.content.quizzer.repository;
 
 import com.evaitcs.content.quizzer.dto.topic.TopicDetails;
+import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.Topic;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -21,7 +22,4 @@ public interface TopicRepository extends JpaRepository<Topic, Long> {
     "FROM Topic t LEFT JOIN t.questions q GROUP BY t.title")
   List<TopicDetails> findQuestionsCountPerTopic();
 
-  @Query("SELECT q.id FROM Topic t JOIN t.questions q " +
-    "WHERE t.title = :title")
-  List<Long> findQuestionIdsByTitle(@Param("title") String topicTitle);
 }

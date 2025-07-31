@@ -20,16 +20,13 @@ public class Quiz {
   @Column(name = "topic", nullable = false)
   private String topic;
 
-  @ManyToMany(fetch = FetchType.EAGER)
-  @JoinTable(name = "quiz_questions",
-          joinColumns = @JoinColumn(name = "quiz_id"),
-          inverseJoinColumns = @JoinColumn(name = "question_id"))
-  private final List<Question> questions = new ArrayList<>();
+  @OneToMany(mappedBy = "quiz", cascade = ALL)
+  private final List<QuestionPosition> questions = new ArrayList<>();
 
   @OneToMany(mappedBy = "quiz", cascade = ALL)
   private final List<QuizResponse> responses = new ArrayList<>();
 
-  public Quiz(List<Question> questions) {
+  public Quiz(List<QuestionPosition> questions) {
     this.questions.addAll(0, questions);
   }
 

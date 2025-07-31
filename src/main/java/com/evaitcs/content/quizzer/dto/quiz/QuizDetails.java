@@ -7,7 +7,7 @@ import java.util.List;
 public record QuizDetails(
   long id,
   String topic,
-  List<QuestionDetails> questions,
+  List<QuizQuestionDetails> questions,
   List<QuizResponseDetails> responses
 ) {
 }
