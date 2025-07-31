@@ -17,11 +17,13 @@ public class Quiz {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @Column(name = "topic", nullable = false)
+  private String topic;
+
   @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(name = "quiz_questions",
           joinColumns = @JoinColumn(name = "quiz_id"),
-          inverseJoinColumns = @JoinColumn(name = "question_id")
-  )
+          inverseJoinColumns = @JoinColumn(name = "question_id"))
   private final List<Question> questions = new ArrayList<>();
 
   @OneToMany(mappedBy = "quiz", cascade = ALL)
@@ -39,6 +41,7 @@ public class Quiz {
   public String toString() {
     return "Quiz{" +
       "id=" + id +
+      ", topic='" + topic + '\'' +
       ", questions=" + questions.size() +
       ", responses=" + responses.size() +
       '}';

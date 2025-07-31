@@ -63,7 +63,7 @@ public class QuizController {
   public ResponseEntity<QuizDetails> getQuiz(
           @PathVariable("quizId") Long id
   ) {
-      QuizDetails quiz = quizService.getQuiz(id);
+      QuizDetails quiz = quizService.getOne(id);
       return ResponseEntity.status(HttpStatus.OK).body(quiz);
   }
 
@@ -78,7 +78,7 @@ public class QuizController {
           @PathVariable("quizId") Long quizId,
           @RequestBody QuizEdit quizEdit
   ){
-      QuizDetails editedQuiz = quizService.editQuiz(quizId, quizEdit);
+      QuizDetails editedQuiz = quizService.edit(quizId, quizEdit);
       return ResponseEntity.status(HttpStatus.OK).body(editedQuiz);
   }
 
@@ -92,7 +92,7 @@ public class QuizController {
   public ResponseEntity<Void> disableQuiz(
           @PathVariable("quizId") Long quizId
   ){
-      quizService.disableQuiz(quizId);
+      quizService.delete(quizId);
       return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
   }
 }
