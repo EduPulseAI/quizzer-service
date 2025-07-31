@@ -3,7 +3,6 @@ package com.evaitcs.content.quizzer.entity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashSet;
@@ -29,7 +28,7 @@ public class Question {
     cascade = CascadeType.ALL, orphanRemoval = true)
   private final Set<QuestionOption> options = new HashSet<>();
 
-  @OneToOne(cascade = {CascadeType.ALL})
+  @OneToOne(cascade = CascadeType.ALL)
   private QuestionOption answer;
 
   @ManyToMany(cascade = {PERSIST, DETACH, REFRESH, MERGE})
@@ -39,7 +38,7 @@ public class Question {
   private final Set<Topic> topics = new HashSet<>();
 
 
-  public void addOptions(List<String> options) {
+  public void setOptions(List<String> options) {
     options.stream()
       .map(QuestionOption::new)
       .forEach(this.options::add);

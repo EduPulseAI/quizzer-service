@@ -18,8 +18,6 @@ import org.springframework.stereotype.Service;
 import xyz.catuns.spring.base.dto.PageList;
 
 import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Service
 public class QuestionService {
@@ -40,7 +38,9 @@ public class QuestionService {
     }
 
     public QuestionDetails createQuestion(QuestionCreation questionCreation) {
-        Question question = this.mapToQuestion(questionCreation);
+        Topic topic = getTopic(questionCreation.topic());
+        Question question = mapper.map(questionCreation);
+        question.addTopic(topic);
         question = repository.save(question);
         return mapper.toDetails(question);
     }
@@ -63,48 +63,13 @@ public class QuestionService {
     }
 
     public Map<String, Integer> createQuestionBatch(Map<String, List<BatchQuestionCreation>> batch) {
-        List<QuestionDetails> questions = batch.entrySet().stream()
-                .flatMap(this::flattenBatchQuestionCreation)
-                .map(this::mapToQuestion)
-                .peek(q -> log.debug(q.toString()))
-                .map(this::saveQuestion)
-                .filter(Objects::nonNull)
-                .map(mapper::toDetails)
+        List<Question> questions = batch.entrySet().stream()
+                .flatMap(mapper::toCreationStream)
+                .map(mapper::map)
                 .toList();
+        repository.saveAll(questions);
+        return mapper.toTopicCount(questions);
 
-        return questions.stream()
-                .flatMap(question -> question.topics().stream())
-                .collect(Collectors.toMap(
-                        topic -> topic,
-                        topic -> 1,
-                        Integer::sum
-                ));
     }
 
-    private Stream<QuestionCreation> flattenBatchQuestionCreation(Map.Entry<String, List<BatchQuestionCreation>> entry) {
-        String topic = entry.getKey();
-        return entry.getValue().stream()
-                .map(c -> mapper.toCreation(topic, c));
-    }
-
-    private Question saveQuestion(Question question) {
-        try {
-            question = repository.save(question);
-        } catch (Exception e) {
-            log.info(e.getMessage());
-        }
-        return question;
-    }
-
-    private Question mapToQuestion(QuestionCreation creation) {
-        Topic topic = getTopic(creation.topic());
-
-        Question question = new Question();
-        question.setQuestion(creation.question());
-        question.setAnswer(creation.answer());
-        question.addOptions(creation.options());
-        question.addTopic(topic);
-
-        return question;
-    }
 }
