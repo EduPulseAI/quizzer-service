@@ -5,12 +5,11 @@ import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
 import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.entity.Question;
-import com.evaitcs.content.quizzer.entity.QuestionOption;
 import com.evaitcs.content.quizzer.entity.Topic;
+import com.evaitcs.content.quizzer.exception.QuestionNotFoundException;
 import com.evaitcs.content.quizzer.mapper.QuestionMapper;
 import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -24,7 +23,6 @@ import java.util.stream.Stream;
 
 @Service
 public class QuestionService {
-
 
     private static final Logger log = LoggerFactory.getLogger(QuestionService.class);
     private final QuestionMapper mapper = QuestionMapper.INSTANCE;
@@ -42,9 +40,7 @@ public class QuestionService {
     }
 
     public QuestionDetails createQuestion(QuestionCreation questionCreation) {
-        Topic topic = getTopic(questionCreation.topic());
-        Question question = mapper.map(questionCreation);
-        question.addTopic(topic);
+        Question question = this.mapToQuestion(questionCreation);
         question = repository.save(question);
         return mapper.toDetails(question);
     }
@@ -56,7 +52,7 @@ public class QuestionService {
 
     public QuestionDetails editQuestion(Long id, QuestionEdit questionEdit) {
         Question question = repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("no question " + id));
+                .orElseThrow(() -> new QuestionNotFoundException(id));
         mapper.update(question, questionEdit);
         question = repository.save(question);
         return mapper.toDetails(question);
@@ -68,8 +64,9 @@ public class QuestionService {
 
     public Map<String, Integer> createQuestionBatch(Map<String, List<BatchQuestionCreation>> batch) {
         List<QuestionDetails> questions = batch.entrySet().stream()
-                .flatMap(this::mapToQuestionCreation)
+                .flatMap(this::flattenBatchQuestionCreation)
                 .map(this::mapToQuestion)
+                .peek(q -> log.debug(q.toString()))
                 .map(this::saveQuestion)
                 .filter(Objects::nonNull)
                 .map(mapper::toDetails)
@@ -84,7 +81,7 @@ public class QuestionService {
                 ));
     }
 
-    private Stream<QuestionCreation> mapToQuestionCreation(Map.Entry<String, List<BatchQuestionCreation>> entry) {
+    private Stream<QuestionCreation> flattenBatchQuestionCreation(Map.Entry<String, List<BatchQuestionCreation>> entry) {
         String topic = entry.getKey();
         return entry.getValue().stream()
                 .map(c -> mapper.toCreation(topic, c));
@@ -92,24 +89,20 @@ public class QuestionService {
 
     private Question saveQuestion(Question question) {
         try {
-            return repository.save(question);
+            question = repository.save(question);
         } catch (Exception e) {
             log.info(e.getMessage());
         }
-        return null;
+        return question;
     }
 
     private Question mapToQuestion(QuestionCreation creation) {
         Topic topic = getTopic(creation.topic());
 
-        Set<QuestionOption> options = creation.options().stream()
-                .map(QuestionOption::new)
-                .collect(Collectors.toSet());
-
         Question question = new Question();
         question.setQuestion(creation.question());
         question.setAnswer(creation.answer());
-        question.addOptions(options);
+        question.addOptions(creation.options());
         question.addTopic(topic);
 
         return question;

@@ -14,15 +14,14 @@ import org.mapstruct.factory.Mappers;
 import xyz.catuns.spring.base.mapper.EntityMapper;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 @Mapper
-public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, QuestionCreation, QuestionEdit> {
+public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, QuestionEdit> {
+
     QuestionMapper INSTANCE = Mappers.getMapper(QuestionMapper.class);
 
-    @Override
     @Mapping(target = "topics", ignore = true)
     @Mapping(target = "options", source = "options", qualifiedByName = "asQuestionOption")
     Question map(QuestionCreation creation);
@@ -36,7 +35,8 @@ public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, 
 
     @Override
     @Mapping(target = "answerId", source = "answer.id")
-    @Mapping(target = "topics", source = "topics", qualifiedByName = "topicToString")
+    @Mapping(target = "topics", ignore = true)
+//    @Mapping(target = "topics", source = "topics", qualifiedByName = "topicToString")
     QuestionDetails toDetails(Question entity);
 
     @Named("topicToString")

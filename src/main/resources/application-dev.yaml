@@ -2,7 +2,6 @@ spring:
   sql:
     init:
       mode: always
-      data-locations: classpath:db/local_data.sql
   jpa:
     hibernate:
       ddl-auto: create
