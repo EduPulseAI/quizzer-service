@@ -11,13 +11,11 @@ import org.mapstruct.Named;
 import org.mapstruct.factory.Mappers;
 import xyz.catuns.spring.base.mapper.EntityMapper;
 
-import java.util.Collection;
-import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Mapper
-public interface TopicMapper extends EntityMapper<Topic, TopicDetails, TopicCreation,TopicEdit> {
+public interface TopicMapper extends EntityMapper<Topic, TopicDetails, TopicEdit> {
+
   TopicMapper INSTANCE = Mappers.getMapper(TopicMapper.class);
 
   @Override
@@ -29,6 +27,5 @@ public interface TopicMapper extends EntityMapper<Topic, TopicDetails, TopicCrea
     return (long) questions.size();
   }
 
-  @Override
-  List<TopicDetails> toDetails(Collection<Topic> entity);
+  Topic map(TopicCreation topicCreation);
 }

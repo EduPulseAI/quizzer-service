@@ -48,9 +48,14 @@ public class QuestionService extends JpaCrudService<Question, Long, QuestionDeta
     public Map<String, Integer> createQuestionBatch(Map<String, List<BatchQuestionCreation>> batch) {
         List<Question> questions = batch.entrySet().stream()
                 .flatMap(mapper()::toCreationStream)
-                .map(mapper()::map)
+                .map(creation -> {
+                    Question question = mapper().map(creation);
+                    Topic topic = getTopic(creation.topic());
+                    question.addTopic(topic);
+                    return question;
+                })
+                .map(repository::save)
                 .toList();
-        repository.saveAll(questions);
         return mapper().toTopicCount(questions);
 
     }

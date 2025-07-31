@@ -4,16 +4,13 @@ import com.evaitcs.content.quizzer.dto.topic.TopicCreation;
 import com.evaitcs.content.quizzer.dto.topic.TopicDetails;
 import com.evaitcs.content.quizzer.dto.topic.TopicEdit;
 import com.evaitcs.content.quizzer.entity.Topic;
+import com.evaitcs.content.quizzer.exception.TopicNotFoundException;
 import com.evaitcs.content.quizzer.mapper.TopicMapper;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import xyz.catuns.spring.base.dto.PageList;
 
-import java.util.Collection;
 import java.util.List;
 
 @Service
@@ -41,7 +38,7 @@ public class TopicService {
 
   public TopicDetails editTopic(String title, TopicEdit topicEdit) {
     Topic topic = repository.findByTitle(title)
-      .orElseThrow(() -> new EntityNotFoundException("no topic " + title));
+      .orElseThrow(() -> new TopicNotFoundException(title));
     mapper.update(topic, topicEdit);
     topic = repository.save(topic);
     return mapper.toDetails(topic);
