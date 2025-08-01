@@ -28,8 +28,9 @@ public interface QuizMapper extends EntityMapper<Quiz, QuizDetails, QuizEdit> {
   @Override
   QuizDetails toDetails(Quiz entity);
 
-  @Mapping(target = "question", source = "choice.question.question")
+  @Mapping(target = "question", source = "choice.question.id")
   @Mapping(target = "choice", source = "choice.value")
+  @Mapping(target = "option", source = "choice.id")
   @Mapping(target = "correct", source = "choice.correct")
   QuizResponseDetails toQuizResponseDetails(QuizResponse responses);
 
