@@ -1,8 +1,6 @@
 package com.evaitcs.content.quizzer.controller;
 
-import com.evaitcs.content.quizzer.dto.quiz.QuizCreation;
-import com.evaitcs.content.quizzer.dto.quiz.QuizDetails;
-import com.evaitcs.content.quizzer.dto.quiz.QuizEdit;
+import com.evaitcs.content.quizzer.dto.quiz.*;
 import com.evaitcs.content.quizzer.service.QuizService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -65,6 +63,21 @@ public class QuizController {
   ) {
       QuizDetails quiz = quizService.getQuiz(id);
       return ResponseEntity.status(HttpStatus.OK).body(quiz);
+  }
+
+  @PostMapping("/{id}")
+  @Operation(
+          summary = "Add choice for Quiz",
+          description = "REST API to create a quiz")
+  @ApiResponse(
+          responseCode = "201",
+          description = "HTTP Status CREATED")
+  public ResponseEntity<QuizResponseDetails> addQuestionChoice(
+          @PathVariable("id") Long quizId,
+          @Valid @RequestBody QuizChoiceCreation choiceCreation
+  ){
+      QuizResponseDetails quiz = quizService.addQuestionChoice(quizId,choiceCreation);
+      return ResponseEntity.status(HttpStatus.CREATED).body(quiz);
   }
 
   @PutMapping("/{quizId}")

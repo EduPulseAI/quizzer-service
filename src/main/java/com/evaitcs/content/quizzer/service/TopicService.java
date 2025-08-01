@@ -37,8 +37,8 @@ public class TopicService {
   }
 
   public TopicDetails editTopic(String title, TopicEdit topicEdit) {
-    Topic topic = repository.findByTitle(title)
-      .orElseThrow(() -> new TopicNotFoundException(title));
+    Topic topic = repository.findByTitle(title).orElseThrow(
+      () -> new TopicNotFoundException(title));
     mapper.update(topic, topicEdit);
     topic = repository.save(topic);
     return mapper.toDetails(topic);

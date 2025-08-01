@@ -39,6 +39,11 @@ public class Quiz {
       });
   }
 
+  public void addResponse(QuizResponse response) {
+    response.setQuiz(this);
+    this.responses.add(response);
+  }
+
   public Quiz() {
     this(new ArrayList<>());
   }
