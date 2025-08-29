@@ -73,14 +73,6 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
         return this.repository;
     }
 
-    @Override
-    public <C> QuizDetails create(C creation) {
-        if (creation instanceof QuizCreation) {
-            return createQuiz((QuizCreation) creation);
-        }
-        return null;
-    }
-
     public QuizDetails getQuiz(Long id) {
         Quiz quiz = repository.findByIdWithQuestions(id)
                 .orElseThrow(() -> new QuizNotFoundException(id));
@@ -90,9 +82,8 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
     public QuizResponseDetails addQuestionChoice(Long quizId, @Valid QuizChoiceCreation choiceCreation) {
         Quiz quiz = repository.findByIdWithResponses(quizId).orElseThrow(
                 () -> new QuizNotFoundException(quizId));
-        boolean anyMatch = quiz.getResponses().stream().anyMatch(r -> {
-            return r.getChoice().getQuestion().getId().equals(choiceCreation.questionId());
-        });
+        boolean anyMatch = quiz.getResponses().stream()
+          .anyMatch(r ->  r.getChoice().getQuestion().getId().equals(choiceCreation.questionId()));
 
         if (anyMatch) {
             throw new QuizResponseExistsException(choiceCreation.questionId());
@@ -111,4 +102,10 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
 
         return mapper.toQuizResponseDetails(quizResponse);
     }
+
+  @Override
+  public QuizDetails create(Object object) {
+      QuizCreation quizCreation = objectMapper.convertValue(object, QuizCreation.class);
+      return createQuiz(quizCreation);
+  }
 }

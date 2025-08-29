@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres
+    container_name: quizzer-postgres
     environment:
       POSTGRES_USER: ${DATABASE_USER}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
@@ -16,6 +17,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4
+    container_name: quizzer-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}

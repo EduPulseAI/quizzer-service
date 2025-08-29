@@ -60,17 +60,7 @@ public class QuestionService extends JpaCrudService<Question, Long, QuestionDeta
                 .map(repository::save)
                 .toList();
         return mapper.toTopicCount(questions);
-
     }
-
-    @Override
-    public <C> QuestionDetails create(C creation) {
-        if (creation instanceof QuestionCreation) {
-            return this.create(creation);
-        }
-        return null;
-    }
-
 
     @Override
     protected EntityMapper<Question, QuestionDetails, ?> getMapper() {
@@ -81,4 +71,10 @@ public class QuestionService extends JpaCrudService<Question, Long, QuestionDeta
     protected JpaRepository<Question, Long> getRepository() {
         return this.repository;
     }
+
+  @Override
+  public QuestionDetails create(Object object) {
+      QuestionCreation questionCreation = objectMapper.convertValue(object, QuestionCreation.class);
+      return this.create(questionCreation);
+  }
 }
