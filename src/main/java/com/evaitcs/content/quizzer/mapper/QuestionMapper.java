@@ -24,8 +24,6 @@ import static org.mapstruct.ReportingPolicy.IGNORE;
     unmappedTargetPolicy = IGNORE)
 public interface QuestionMapper {
 
-    QuestionMapper INSTANCE = Mappers.getMapper(QuestionMapper.class);
-
     @Mapping(target = "topics", ignore = true)
     default Question map(QuestionCreation creation) {
         if (creation == null) {

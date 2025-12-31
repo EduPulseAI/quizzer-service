@@ -7,7 +7,7 @@ spring:
         format_sql: false
         show_sql: false
   datasource:
-    url: jdbc:postgresql://${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME:backend}
+    url: jdbc:postgresql://${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME:quizzer}
     hikari:
       connection-timeout: 30000
       idleTimeout: 600000

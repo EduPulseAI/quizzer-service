@@ -6,10 +6,10 @@ import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
 import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.Topic;
+import com.evaitcs.content.quizzer.exception.QuestionNotFoundException;
 import com.evaitcs.content.quizzer.mapper.QuestionMapper;
 import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -77,5 +77,13 @@ public class QuestionService {
 
     public void delete(Long questionId) {
 
+    }
+
+    public QuestionDetails getQuestionDetails(Long questionId) {
+        var question = this.repository.findById(questionId).orElseThrow(
+                () -> new QuestionNotFoundException(questionId)
+        );
+
+        return mapper.toDetails(question);
     }
 }

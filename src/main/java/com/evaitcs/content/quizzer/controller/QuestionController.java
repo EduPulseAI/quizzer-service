@@ -116,6 +116,21 @@ public class QuestionController {
       return ResponseEntity.status(HttpStatus.OK).body(editedQuestion);
   }
 
+  @GetMapping(value = "/{questionId}")
+  @Operation(
+          summary = "Get Question Details",
+          description = "REST API Get to QuestionDetails")
+  @ApiResponse(
+          responseCode = "200",
+          description = "HTTP Status OK")
+  public ResponseEntity<QuestionDetails> getQuestionDetails(
+          @PathVariable() Long questionId
+  ){
+
+      QuestionDetails response = questionService.getQuestionDetails(questionId);
+      return ResponseEntity.status(HttpStatus.OK).body(response);
+  }
+
   @DeleteMapping("/{questionId}")
   @Operation(
           summary = "Disable Question",
