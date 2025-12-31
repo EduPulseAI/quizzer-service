@@ -17,13 +17,11 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class QuizMapperTest {
+class QuizMapperTest extends AbstractMapperTest<QuizMapper> {
 
   private static final Logger log = LoggerFactory.getLogger(QuizMapperTest.class);
-  private final QuizMapper mapper = QuizMapper.INSTANCE;
 
   private Quiz quiz;
-
 
   @BeforeEach
   void setUp() {
