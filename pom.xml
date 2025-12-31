@@ -4,14 +4,14 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>xyz.catuns.spring</groupId>
-    <artifactId>catuns-spring-boot-starter-parent</artifactId>
-    <version>0.0.4-SNAPSHOT</version>
+    <artifactId>base-starter-parent</artifactId>
+    <version>1.0.3-SNAPSHOT</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>com.evaitcs.content</groupId>
   <artifactId>quizzer</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <name>backend</name>
+  <name>EvaIT - Quizzer</name>
   <description>backend</description>
   <url/>
   <licenses>
@@ -39,10 +39,6 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>xyz.catuns.spring</groupId>
-      <artifactId>catuns-spring-boot-starter-base</artifactId>
     </dependency>
 
     <dependency>

@@ -6,6 +6,6 @@ spring:
     hibernate:
       ddl-auto: create
 
-  datasource:
-    url: jdbc:h2:mem:${DATABASE_NAME:backend}
+#  datasource:
+#    url: jdbc:h2:mem:${DATABASE_NAME:backend}
 

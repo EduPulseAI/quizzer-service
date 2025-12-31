@@ -3,21 +3,26 @@ package com.evaitcs.content.quizzer.mapper;
 import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
-import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.Topic;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.mapstruct.factory.Mappers;
-import xyz.catuns.spring.base.mapper.EntityMapper;
 
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-@Mapper
-public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, QuestionEdit> {
+import static org.mapstruct.InjectionStrategy.CONSTRUCTOR;
+import static org.mapstruct.MappingConstants.ComponentModel.SPRING;
+import static org.mapstruct.ReportingPolicy.IGNORE;
+
+@Mapper(
+    componentModel = SPRING,
+    injectionStrategy = CONSTRUCTOR,
+    unmappedTargetPolicy = IGNORE)
+public interface QuestionMapper {
 
     QuestionMapper INSTANCE = Mappers.getMapper(QuestionMapper.class);
 
@@ -34,7 +39,6 @@ public interface QuestionMapper extends EntityMapper<Question, QuestionDetails, 
         return question;
     }
 
-    @Override
     @Mapping(target = "answerId", source = "answer.id")
     @Mapping(target = "topics", source = "topics", qualifiedByName = "topicToTitle")
     QuestionDetails toDetails(Question entity);

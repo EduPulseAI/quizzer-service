@@ -1,9 +1,6 @@
 package com.evaitcs.content.quizzer.service;
 
-import com.evaitcs.content.quizzer.dto.quiz.QuizChoiceCreation;
-import com.evaitcs.content.quizzer.dto.quiz.QuizCreation;
-import com.evaitcs.content.quizzer.dto.quiz.QuizDetails;
-import com.evaitcs.content.quizzer.dto.quiz.QuizResponseDetails;
+import com.evaitcs.content.quizzer.dto.quiz.*;
 import com.evaitcs.content.quizzer.entity.*;
 import com.evaitcs.content.quizzer.exception.QuestionNotFoundException;
 import com.evaitcs.content.quizzer.exception.QuestionOptionNotFoundException;
@@ -14,34 +11,34 @@ import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.QuizRepository;
 import com.evaitcs.content.quizzer.specification.QuestionSpecification;
 import jakarta.validation.Valid;
+import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-import xyz.catuns.spring.base.dto.PageList;
-import xyz.catuns.spring.base.service.JpaCrudService;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
-public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
+public class QuizService {
 
-    private final static QuizMapper mapper = QuizMapper.INSTANCE;
+    private final QuizMapper mapper;
     private final QuizRepository repository;
     private final QuestionRepository questionRepository;
 
-    public QuizService(QuizRepository repository, QuestionRepository questionRepository) {
+    public QuizService(QuizMapper mapper, QuizRepository repository, QuestionRepository questionRepository) {
+        this.mapper = mapper;
         this.repository = repository;
         this.questionRepository = questionRepository;
     }
 
 
-    public PageList<QuizDetails> getAllQuizzes(PageRequest pageRequest) {
+    public Page<QuizDetails> getAllQuizzes(PageRequest pageRequest) {
         Page<Quiz> all = repository.findAll(pageRequest);
-        return mapper.toPageList(all);
+        return all.map(mapper::toDetails);
     }
 
     public QuizDetails createQuiz(QuizCreation quizCreation) {
@@ -61,16 +58,6 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
         Specification<Question> spec = QuestionSpecification.hasTopicTitle(creation.topic());
         Page<Question> all = questionRepository.findAll(spec, pageable);
         return all.getContent();
-    }
-
-    @Override
-    protected QuizMapper getMapper() {
-        return mapper;
-    }
-
-    @Override
-    protected JpaRepository<Quiz, Long> getRepository() {
-        return this.repository;
     }
 
     public QuizDetails getQuiz(Long id) {
@@ -103,9 +90,12 @@ public class QuizService extends JpaCrudService<Quiz, Long, QuizDetails> {
         return mapper.toQuizResponseDetails(quizResponse);
     }
 
-  @Override
-  public QuizDetails create(Object object) {
-      QuizCreation quizCreation = objectMapper.convertValue(object, QuizCreation.class);
-      return createQuiz(quizCreation);
-  }
+
+    public QuizDetails edit(Long quizId, QuizEdit quizEdit) {
+        throw new NotImplementedException();
+    }
+
+    public void delete(Long quizId) {
+        throw new NotImplementedException();
+    }
 }

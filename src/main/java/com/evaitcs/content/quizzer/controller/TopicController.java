@@ -7,11 +7,10 @@ import com.evaitcs.content.quizzer.service.TopicService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import xyz.catuns.spring.base.dto.PageList;
 
 @RestController
 @RequestMapping("/api/topics")
@@ -29,9 +28,9 @@ public class TopicController {
   @ApiResponse(
           responseCode = "200",
           description = "HTTP Status OK")
-  public ResponseEntity<PageList<TopicDetails>> getAllTopics(
+  public ResponseEntity<Page<TopicDetails>> getAllTopics(
   ){
-      PageList<TopicDetails> topics = topicService.getAllTopics();
+      Page<TopicDetails> topics = topicService.getAllTopics();
       return ResponseEntity.status(HttpStatus.OK).body(topics);
   }
 

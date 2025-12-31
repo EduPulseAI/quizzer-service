@@ -5,11 +5,11 @@ import com.evaitcs.content.quizzer.service.QuizService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import xyz.catuns.spring.base.dto.PageList;
 
 @RestController
 @RequestMapping("/api/quizzes")
@@ -28,12 +28,12 @@ public class QuizController {
   @ApiResponse(
           responseCode = "200",
           description = "HTTP Status OK")
-  public ResponseEntity<PageList<QuizDetails>> getAllQuizzes(
+  public ResponseEntity<Page<QuizDetails>> getAllQuizzes(
           @RequestParam(defaultValue = "0") int page,
           @RequestParam(defaultValue = "20") int size
   ){
       PageRequest pageRequest = PageRequest.of(page, size);
-      PageList<QuizDetails> quizs = quizService.getAllQuizzes(pageRequest);
+      Page<QuizDetails> quizs = quizService.getAllQuizzes(pageRequest);
       return ResponseEntity.status(HttpStatus.OK).body(quizs);
   }
 

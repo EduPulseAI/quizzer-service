@@ -8,26 +8,29 @@ import com.evaitcs.content.quizzer.exception.TopicNotFoundException;
 import com.evaitcs.content.quizzer.mapper.TopicMapper;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import xyz.catuns.spring.base.dto.PageList;
 
 import java.util.List;
 
 @Service
 public class TopicService {
 
-  private static final TopicMapper mapper = TopicMapper.INSTANCE;
+  private final TopicMapper mapper;
   private final TopicRepository repository;
 
-  public TopicService(TopicRepository repository) {
-    this.repository = repository;
+  public TopicService(TopicMapper mapper, TopicRepository repository) {
+      this.mapper = mapper;
+      this.repository = repository;
   }
 
-  public PageList<TopicDetails> getAllTopics() {
+  public Page<TopicDetails> getAllTopics() {
     List<TopicDetails> all = repository.findQuestionsCountPerTopic()
       .stream().filter(t -> t.questions() > 0L)
       .toList();
-    return PageList.map(all);
+    return new PageImpl<>(all, Pageable.unpaged(), all.size());
   }
 
   public TopicDetails createTopic(@Valid TopicCreation topicCreation) {
@@ -39,7 +42,7 @@ public class TopicService {
   public TopicDetails editTopic(String title, TopicEdit topicEdit) {
     Topic topic = repository.findByTitle(title).orElseThrow(
       () -> new TopicNotFoundException(title));
-    mapper.update(topic, topicEdit);
+//    mapper.update(topic, topicEdit);
     topic = repository.save(topic);
     return mapper.toDetails(topic);
   }

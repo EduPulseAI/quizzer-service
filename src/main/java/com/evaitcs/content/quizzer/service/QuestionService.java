@@ -3,36 +3,37 @@ package com.evaitcs.content.quizzer.service;
 import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
 import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
+import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.entity.Question;
 import com.evaitcs.content.quizzer.entity.Topic;
 import com.evaitcs.content.quizzer.mapper.QuestionMapper;
 import com.evaitcs.content.quizzer.repository.QuestionRepository;
 import com.evaitcs.content.quizzer.repository.TopicRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-import xyz.catuns.spring.base.dto.PageList;
-import xyz.catuns.spring.base.mapper.EntityMapper;
-import xyz.catuns.spring.base.service.JpaCrudService;
+import xyz.catuns.spring.base.exception.controller.NotFoundException;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 @Service
-public class QuestionService extends JpaCrudService<Question, Long, QuestionDetails> {
+public class QuestionService {
 
-    private static final QuestionMapper mapper = QuestionMapper.INSTANCE;
+    private final QuestionMapper mapper;
     private final QuestionRepository repository;
     private final TopicRepository topicRepository;
 
-    public QuestionService(QuestionRepository repository, TopicRepository topicRepository) {
+    public QuestionService(QuestionMapper mapper, QuestionRepository repository, TopicRepository topicRepository) {
+        this.mapper = mapper;
         this.repository = repository;
         this.topicRepository = topicRepository;
     }
 
-    public PageList<QuestionDetails> getAllQuestions(PageRequest pageRequest) {
+    public Page<QuestionDetails> getAllQuestions(PageRequest pageRequest) {
         Page<Question> all = repository.findAll(pageRequest);
-        return mapper.toPageList(all);
+        return all.map(mapper::toDetails);
     }
 
     public QuestionDetails create(QuestionCreation questionCreation) {
@@ -62,19 +63,19 @@ public class QuestionService extends JpaCrudService<Question, Long, QuestionDeta
         return mapper.toTopicCount(questions);
     }
 
-    @Override
-    protected EntityMapper<Question, QuestionDetails, ?> getMapper() {
-        return mapper;
+    public List<QuestionDetails> getAll() {
+        return this.repository.findAll().stream()
+                .map(mapper::toDetails)
+                .toList();
     }
 
-    @Override
-    protected JpaRepository<Question, Long> getRepository() {
-        return this.repository;
+    public QuestionDetails edit(Long questionId, QuestionEdit questionEdit) {
+        Question question = this.repository.findById(questionId)
+                .orElseThrow(() -> new NotFoundException("No question found"));
+        return null;
     }
 
-  @Override
-  public QuestionDetails create(Object object) {
-      QuestionCreation questionCreation = objectMapper.convertValue(object, QuestionCreation.class);
-      return this.create(questionCreation);
-  }
+    public void delete(Long questionId) {
+
+    }
 }
