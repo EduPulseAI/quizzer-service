@@ -1,12 +1,12 @@
 package com.evaitcs.content.quizzer.service;
 
-import com.evaitcs.content.quizzer.dto.topic.TopicCreation;
-import com.evaitcs.content.quizzer.dto.topic.TopicDetails;
-import com.evaitcs.content.quizzer.dto.topic.TopicEdit;
-import com.evaitcs.content.quizzer.entity.Topic;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicCreation;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicDetails;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicEdit;
+import com.evaitcs.content.quizzer.domain.entity.Topic;
 import com.evaitcs.content.quizzer.exception.TopicNotFoundException;
-import com.evaitcs.content.quizzer.mapper.TopicMapper;
-import com.evaitcs.content.quizzer.repository.TopicRepository;
+import com.evaitcs.content.quizzer.domain.mapper.TopicMapper;
+import com.evaitcs.content.quizzer.domain.repository.TopicRepository;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;

@@ -1,22 +1,21 @@
 package com.evaitcs.content.quizzer.service;
 
-import com.evaitcs.content.quizzer.dto.quiz.*;
-import com.evaitcs.content.quizzer.entity.*;
+import com.evaitcs.content.quizzer.domain.dto.quiz.*;
+import com.evaitcs.content.quizzer.domain.entity.*;
 import com.evaitcs.content.quizzer.exception.QuestionNotFoundException;
 import com.evaitcs.content.quizzer.exception.QuestionOptionNotFoundException;
 import com.evaitcs.content.quizzer.exception.QuizNotFoundException;
 import com.evaitcs.content.quizzer.exception.QuizResponseExistsException;
-import com.evaitcs.content.quizzer.mapper.QuizMapper;
-import com.evaitcs.content.quizzer.repository.QuestionRepository;
-import com.evaitcs.content.quizzer.repository.QuizRepository;
-import com.evaitcs.content.quizzer.specification.QuestionSpecification;
+import com.evaitcs.content.quizzer.domain.mapper.QuizMapper;
+import com.evaitcs.content.quizzer.domain.repository.QuestionRepository;
+import com.evaitcs.content.quizzer.domain.repository.QuizRepository;
+import com.evaitcs.content.quizzer.domain.specification.QuestionSpecification;
 import jakarta.validation.Valid;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

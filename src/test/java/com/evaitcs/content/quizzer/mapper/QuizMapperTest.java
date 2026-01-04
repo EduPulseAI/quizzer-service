@@ -1,10 +1,11 @@
 package com.evaitcs.content.quizzer.mapper;
 
-import com.evaitcs.content.quizzer.dto.quiz.QuizDetails;
-import com.evaitcs.content.quizzer.dto.quiz.QuizQuestionDetails;
-import com.evaitcs.content.quizzer.entity.Question;
-import com.evaitcs.content.quizzer.entity.QuestionPosition;
-import com.evaitcs.content.quizzer.entity.Quiz;
+import com.evaitcs.content.quizzer.domain.dto.quiz.QuizDetails;
+import com.evaitcs.content.quizzer.domain.dto.quiz.QuizQuestionDetails;
+import com.evaitcs.content.quizzer.domain.entity.Question;
+import com.evaitcs.content.quizzer.domain.entity.QuestionPosition;
+import com.evaitcs.content.quizzer.domain.entity.Quiz;
+import com.evaitcs.content.quizzer.domain.mapper.QuizMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

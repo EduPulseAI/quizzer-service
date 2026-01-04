@@ -1,6 +1,6 @@
 package com.evaitcs.content.quizzer.controller;
 
-import com.evaitcs.content.quizzer.dto.quiz.*;
+import com.evaitcs.content.quizzer.domain.dto.quiz.*;
 import com.evaitcs.content.quizzer.service.QuizService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -46,7 +46,7 @@ public class QuizController {
           description = "HTTP Status CREATED")
   public ResponseEntity<QuizDetails> createQuiz(
           @Valid @RequestBody QuizCreation quizCreation
-  ){
+  ) {
       QuizDetails quiz = quizService.createQuiz(quizCreation);
       return ResponseEntity.status(HttpStatus.CREATED).body(quiz);
   }

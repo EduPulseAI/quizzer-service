@@ -1,9 +1,9 @@
 package com.evaitcs.content.quizzer.controller;
 
-import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
-import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
-import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
-import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
+import com.evaitcs.content.quizzer.domain.dto.question.BatchQuestionCreation;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionCreation;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionDetails;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionEdit;
 import com.evaitcs.content.quizzer.service.QuestionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -80,7 +80,7 @@ public class QuestionController {
           description = "HTTP Status CREATED")
   public ResponseEntity<Map<String, Integer>> createQuestion(
           @RequestBody Map<String ,List<BatchQuestionCreation>> questionCreation
-  ){
+  ) {
       Map<String, Integer> question = questionService.createQuestionBatch(questionCreation);
       return ResponseEntity.status(HttpStatus.CREATED).body(question);
   }

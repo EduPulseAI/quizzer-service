@@ -1,14 +1,11 @@
 package com.evaitcs.content.quizzer.config;
 
-import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
-import com.evaitcs.content.quizzer.mapper.QuestionMapper;
-import com.evaitcs.content.quizzer.repository.QuestionRepository;
+import com.evaitcs.content.quizzer.domain.dto.question.BatchQuestionCreation;
 import com.evaitcs.content.quizzer.service.QuestionService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 

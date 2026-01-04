@@ -1,8 +1,8 @@
 package com.evaitcs.content.quizzer.controller;
 
-import com.evaitcs.content.quizzer.dto.topic.TopicCreation;
-import com.evaitcs.content.quizzer.dto.topic.TopicDetails;
-import com.evaitcs.content.quizzer.dto.topic.TopicEdit;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicCreation;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicDetails;
+import com.evaitcs.content.quizzer.domain.dto.topic.TopicEdit;
 import com.evaitcs.content.quizzer.service.TopicService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

@@ -1,15 +1,15 @@
 package com.evaitcs.content.quizzer.service;
 
-import com.evaitcs.content.quizzer.dto.question.BatchQuestionCreation;
-import com.evaitcs.content.quizzer.dto.question.QuestionCreation;
-import com.evaitcs.content.quizzer.dto.question.QuestionDetails;
-import com.evaitcs.content.quizzer.dto.question.QuestionEdit;
-import com.evaitcs.content.quizzer.entity.Question;
-import com.evaitcs.content.quizzer.entity.Topic;
+import com.evaitcs.content.quizzer.domain.dto.question.BatchQuestionCreation;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionCreation;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionDetails;
+import com.evaitcs.content.quizzer.domain.dto.question.QuestionEdit;
+import com.evaitcs.content.quizzer.domain.entity.Question;
+import com.evaitcs.content.quizzer.domain.entity.Topic;
 import com.evaitcs.content.quizzer.exception.QuestionNotFoundException;
-import com.evaitcs.content.quizzer.mapper.QuestionMapper;
-import com.evaitcs.content.quizzer.repository.QuestionRepository;
-import com.evaitcs.content.quizzer.repository.TopicRepository;
+import com.evaitcs.content.quizzer.domain.mapper.QuestionMapper;
+import com.evaitcs.content.quizzer.domain.repository.QuestionRepository;
+import com.evaitcs.content.quizzer.domain.repository.TopicRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -37,14 +37,14 @@ public class QuestionService {
     }
 
     public QuestionDetails create(QuestionCreation questionCreation) {
-        Topic topic = getTopic(questionCreation.topic());
+        Topic topic = getOrResolveTopic(questionCreation.topic());
         Question question = mapper.map(questionCreation);
         question.addTopic(topic);
         question = repository.save(question);
         return mapper.toDetails(question);
     }
 
-    private Topic getTopic(String topic) {
+    private Topic getOrResolveTopic(String topic) {
         return topicRepository.findByTitle(topic)
                 .orElseGet(() -> new Topic(topic));
     }
@@ -54,7 +54,7 @@ public class QuestionService {
                 .flatMap(mapper::toCreationStream)
                 .map(creation -> {
                     Question question = mapper.map(creation);
-                    Topic topic = getTopic(creation.topic());
+                    Topic topic = getOrResolveTopic(creation.topic());
                     question.addTopic(topic);
                     return question;
                 })
