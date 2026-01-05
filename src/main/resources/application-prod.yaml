@@ -12,6 +12,12 @@ spring:
       connection-timeout: 30000
       idleTimeout: 600000
       maxLifetime: 1800000
+  ai.vertex.ai:
+    gemini:
+      # Production (Cloud Run) uses Application Default Credentials (ADC)
+      # The service account is automatically provided by Cloud Run
+      # No credentials-uri needed
+      credentials-uri: ${VERTEX_AI_CREDENTIALS_URI:}
 logging:
   level:
     root: warn

@@ -18,10 +18,14 @@ spring:
         options:
           model: ${GEMINI_MODEL:gemini-1.5-flash}
           response-mime-type: application/json
-#          response-schema: |
+          response-schema: |
 
-      project-id: ${GCP_PROJECT_ID}
+      project-id: ${GCP_PROJECT_ID:edupulse-483220}
       location: ${GCP_REGION:us-central1}
+      # credentials-uri is optional - if not set, uses Application Default Credentials (ADC)
+      # For Cloud Run: ADC is automatic via service account
+      # For local dev: use 'gcloud auth application-default login' or set GOOGLE_APPLICATION_CREDENTIALS
+      credentials-uri: ${VERTEX_AI_CREDENTIALS_URI:}
 logging:
   level:
     xyz.catuns: debug

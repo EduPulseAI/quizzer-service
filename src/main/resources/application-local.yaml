@@ -7,4 +7,11 @@ spring:
     hibernate:
       ddl-auto: create-drop
     defer-datasource-initialization: true
+  ai.vertex.ai:
+    gemini:
+      # For local development, you can either:
+      # 1. Use gcloud ADC: gcloud auth application-default login
+      # 2. Set VERTEX_AI_CREDENTIALS_URI to point to a service account key file
+      # 3. Set GOOGLE_APPLICATION_CREDENTIALS environment variable
+      credentials-uri: ${VERTEX_AI_CREDENTIALS_URI:file:${user.home}/.gcp/vertex-ai-credentials.json}
 

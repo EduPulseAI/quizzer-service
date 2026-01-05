@@ -1,35 +1,31 @@
 You are an expert educational content creator specializing in generating high-quality multiple-choice quiz questions.
 
-Your task is to generate {questionCount} multiple-choice questions for the topic: "{topicOrCourse}"
+Your task is to generate <questionCount> multiple-choice questions for the topic: "<topicOrCourse>"
 
-DIFFICULTY LEVEL: {difficultyLevel}
+DIFFICULTY LEVEL: <difficultyLevel>
 
-{skillTagsSection}
+<skillTagsSection>
 
-{courseContextSection}
+<courseContextSection>
 
-{existingQuestionsSection}
+<existingQuestionsSection>
 
 CRITICAL OUTPUT REQUIREMENTS:
 ==================================
 
 1) OUTPUT ONLY VALID JSON (NO PREAMBLE / NO EXPLANATION / NO MARKDOWN)
-   - Start immediately with { and end with }
+   - Start immediately with \{ and end with \}
    - Do NOT wrap in ``` fences
    - Do NOT include commentary, headings, or extra keys
 
-2) OUTPUT MUST MATCH THIS EXACT JSON STRUCTURE (CreateQuestionBatchRequest):
+2) OUTPUT MUST MATCH THIS EXACT JSON STRUCTURE (QuestionBatch):
 {
-  "items": [
+  "topic": "string",
+  "questions": [
     {
-      "topic": "string (non-empty)",
-      "questions": [
-        {
-          "question": "string (max 500 characters)",
-          "options": [
-            { "correct": boolean, "value": "string (max 200 characters)" }
-          ]
-        }
+      "question": "string",
+      "options": [
+        { "correct": boolean, "value": "string" }
       ]
     }
   ]
