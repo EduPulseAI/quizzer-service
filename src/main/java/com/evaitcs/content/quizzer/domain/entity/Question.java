@@ -34,7 +34,7 @@ public class Question {
           inverseJoinColumns = @JoinColumn(name = "topic_id"))
   private final Set<Topic> topics = new HashSet<>();
 
-  public void setOptions(List<String> options) {
+  public void setOptions(List<QuestionOption> options) {
     this.options.clear();
     options.forEach(this::addOption);
   }

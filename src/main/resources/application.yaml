@@ -12,9 +12,18 @@ spring:
       hibernate:
         format_sql: true
         show_sql: false
+  ai.vertex.ai:
+    gemini:
+      chat:
+        options:
+          model: ${GEMINI_MODEL:gemini-1.5-flash}
+          response-mime-type: application/json
+#          response-schema: |
+
+      project-id: ${GCP_PROJECT_ID}
+      location: ${GCP_REGION:us-central1}
 logging:
   level:
-    org.springframework.security: trace
     xyz.catuns: debug
     com.evaitcs.content.quizzer: debug
 

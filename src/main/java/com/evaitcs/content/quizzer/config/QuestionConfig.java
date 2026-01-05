@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 
@@ -19,9 +20,13 @@ import java.util.Map;
 public class QuestionConfig {
 
   private static final String QUESTIONS_JSON_PATH = "classpath:static/questions.json";
+
   private final QuestionService service;
   private final ResourceLoader loader;
   private final ObjectMapper mapper;
+
+  @Value("classpath:static/questions.json")
+  private Resource questionResource;
 
   public QuestionConfig(QuestionService service, ResourceLoader loader, ObjectMapper mapper) {
     this.service = service;
@@ -32,8 +37,8 @@ public class QuestionConfig {
   @PostConstruct
   void setup() throws IOException {
     Map<String, List<BatchQuestionCreation>> data = loadQuestions();
-    Map<String, Integer> questionBatch = service.createQuestionBatch(data);
-    log.info("question batch {}", questionBatch);
+//    Map<String, Integer> questionBatch = service.createQuestionBatch(data);
+//    log.info("question batch {}", questionBatch);
   }
 
   private Map<String, List<BatchQuestionCreation>> loadQuestions() throws IOException {

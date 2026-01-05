@@ -12,7 +12,7 @@
     <groupId>com.evaitcs.content</groupId>
     <artifactId>quizzer</artifactId>
     <version>0.0.2-SNAPSHOT</version>
-    <name>EvaIT - Quizzer</name>
+    <name>EduPulse - Quizzer</name>
     <description>backend</description>
 
     <url/>
@@ -33,7 +33,19 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <module.image.name>macchiato23/${project.artifactId}:${project.version}</module.image.name>
+        <spring-ai.version>1.1.2</spring-ai.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -58,6 +70,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-vertex-ai-gemini</artifactId>
         </dependency>
     </dependencies>
 

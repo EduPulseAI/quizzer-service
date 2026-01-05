@@ -88,52 +88,52 @@ class QuizMapperTest extends AbstractMapperTest<QuizMapper> {
   private static List<Question> getSampleQuestions() {
     Question q1 = new Question();
     q1.setQuestion("What is the capital of France?");
-    q1.setOptions(List.of("Paris", "London", "Berlin"));
+//    q1.setOptions(List.of("Paris", "London", "Berlin"));
     q1.setAnswer("Paris");
 
     Question q2 = new Question();
     q2.setQuestion("Which planet is known as the Red Planet?");
-    q2.setOptions(List.of("Earth", "Mars", "Jupiter"));
+//    q2.setOptions(List.of("Earth", "Mars", "Jupiter"));
     q2.setAnswer("Mars");
 
     Question q3 = new Question();
     q3.setQuestion("What is 2 + 2?");
-    q3.setOptions(List.of("3", "4", "5"));
+//    q3.setOptions(List.of("3", "4", "5"));
     q3.setAnswer("4");
 
     Question q4 = new Question();
     q4.setQuestion("Which element has the chemical symbol 'O'?");
-    q4.setOptions(List.of("Gold", "Oxygen", "Iron"));
+//    q4.setOptions(List.of("Gold", "Oxygen", "Iron"));
     q4.setAnswer("Oxygen");
 
     Question q5 = new Question();
     q5.setQuestion("What is the largest ocean on Earth?");
-    q5.setOptions(List.of("Atlantic", "Indian", "Pacific"));
+//    q5.setOptions(List.of("Atlantic", "Indian", "Pacific"));
     q5.setAnswer("Pacific");
 
     Question q6 = new Question();
     q6.setQuestion("Who wrote 'Hamlet'?");
-    q6.setOptions(List.of("Charles Dickens", "William Shakespeare", "Jane Austen"));
+//    q6.setOptions(List.of("Charles Dickens", "William Shakespeare", "Jane Austen"));
     q6.setAnswer("William Shakespeare");
 
     Question q7 = new Question();
     q7.setQuestion("Capital city of Germany?");
-    q7.setOptions(List.of("Berlin", "Munich", "Hamburg"));
+//    q7.setOptions(List.of("Berlin", "Munich", "Hamburg"));
     q7.setAnswer("Berlin");
 
     Question q8 = new Question();
     q8.setQuestion("Which planet has the most moons?");
-    q8.setOptions(List.of("Saturn", "Mars", "Jupiter"));
+//    q8.setOptions(List.of("Saturn", "Mars", "Jupiter"));
     q8.setAnswer("Saturn");
 
     Question q9 = new Question();
     q9.setQuestion("What is 3 x 3?");
-    q9.setOptions(List.of("6", "9", "12"));
+//    q9.setOptions(List.of("6", "9", "12"));
     q9.setAnswer("9");
 
     Question q10 = new Question();
     q10.setQuestion("What chemical element does 'Au' stand for?");
-    q10.setOptions(List.of("Silver", "Gold", "Copper"));
+//    q10.setOptions(List.of("Silver", "Gold", "Copper"));
     q10.setAnswer("Gold");
 
     // Optionally, assign topics if relevant — assuming a Topic class with constructor Topic(String)

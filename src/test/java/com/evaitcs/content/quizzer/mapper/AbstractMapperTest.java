@@ -12,4 +12,5 @@ public abstract class AbstractMapperTest<Mapper> {
 
     @Autowired
     protected Mapper mapper;
+
 }

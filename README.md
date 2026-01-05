@@ -202,10 +202,11 @@ Creates a single question with options.
 {
   "question": "What is the capital of France?",
   "options": ["London", "Paris", "Berlin", "Madrid"],
-  "answer": "Paris",
+  "answer": 1, 
   "topics": ["Geography"]
 }
 ```
+**note:** answer field represents the 0-based index of the correct answer
 
 **Response:** `201 CREATED`
 ```json
@@ -237,19 +238,19 @@ Bulk import questions organized by topic.
     {
       "question": "Solve for x: 2x + 5 = 11",
       "options": ["x = 2", "x = 3", "x = 4"],
-      "answer": "x = 3"
+      "answer": 1
     },
     {
       "question": "What is the slope of y = 3x + 2?",
       "options": ["2", "3", "5"],
-      "answer": "3"
+      "answer": 1
     }
   ],
   "Geometry": [
     {
       "question": "What is the area of a circle with radius 5?",
       "options": ["25π", "10π", "5π"],
-      "answer": "25π"
+      "answer": 0
     }
   ]
 }
@@ -276,12 +277,12 @@ Bulk import questions for a specific topic.
   {
     "question": "What is 5 * 6?",
     "options": ["25", "30", "35"],
-    "answer": "30"
+    "answer": 1
   },
   {
     "question": "What is 7 + 8?",
     "options": ["14", "15", "16"],
-    "answer": "15"
+    "answer": 1
   }
 ]
 ```
