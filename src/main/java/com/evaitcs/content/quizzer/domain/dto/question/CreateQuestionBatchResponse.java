@@ -6,5 +6,5 @@ import java.util.List;
 
 public record CreateQuestionBatchResponse(
         List<TopicCount> counts,
-        List<QuestionDetails> questions) {
-}
+        List<QuestionDetails> questions
+) {}

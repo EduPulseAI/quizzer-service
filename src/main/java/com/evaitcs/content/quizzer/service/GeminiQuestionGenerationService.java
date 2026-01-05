@@ -90,7 +90,7 @@ public class GeminiQuestionGenerationService {
 
         log.info("Successfully generated and persisted questions: {}", result);
 
-        return new GenerateQuestionsResponse(result.counts());
+        return new GenerateQuestionsResponse(result.counts(), result.questions());
     }
 
     /**
@@ -162,10 +162,10 @@ public class GeminiQuestionGenerationService {
             throw new GeminiGenerationException("No questions generated");
         }
 
-        if (!batch.topic().equals(topic)) {
-            throw new GeminiGenerationException("Topic %s does not match %s"
-                    .formatted(batch.topic(), topic));
-        }
+//        if (!batch.topic().equals(topic)) {
+//            throw new GeminiGenerationException("Topic %s does not match %s"
+//                    .formatted(batch.topic(), topic));
+//        }
 
         if (batch.questions().size() != questionCount) {
             throw new GeminiGenerationException("Question count mismatch. Expected: %d, got %d"

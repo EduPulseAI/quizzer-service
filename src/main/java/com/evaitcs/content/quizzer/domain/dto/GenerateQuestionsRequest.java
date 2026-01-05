@@ -2,6 +2,7 @@ package com.evaitcs.content.quizzer.domain.dto;
 
 import com.evaitcs.content.quizzer.domain.entity.QuestionDifficulty;
 import jakarta.validation.constraints.*;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.util.List;
 

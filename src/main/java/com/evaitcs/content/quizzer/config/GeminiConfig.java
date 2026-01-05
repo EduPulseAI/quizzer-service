@@ -1,6 +1,8 @@
 package com.evaitcs.content.quizzer.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.template.st.StTemplateRenderer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +17,7 @@ import java.nio.charset.StandardCharsets;
  * This configuration loads the prompt template for generating quiz questions
  * using Google's Gemini model via Spring AI Vertex AI integration.
  */
+@Slf4j
 @Configuration
 public class GeminiConfig {
 
@@ -38,6 +41,12 @@ public class GeminiConfig {
     @Bean
     PromptTemplate questionGeneratorPromptTemplate() throws IOException {
         String promptText = promptResource.getContentAsString(StandardCharsets.UTF_8);
-        return new PromptTemplate(promptText);
+        return PromptTemplate.builder()
+                .renderer(StTemplateRenderer.builder()
+                        .startDelimiterToken('<')
+                        .endDelimiterToken('>')
+                        .build())
+                .template(promptText)
+                .build();
     }
 }

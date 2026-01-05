@@ -16,9 +16,9 @@ spring:
     gemini:
       chat:
         options:
-          model: ${GEMINI_MODEL:gemini-1.5-flash}
+          model: ${GEMINI_MODEL:gemini-2.5-flash}
           response-mime-type: application/json
-          response-schema: |
+#          response-schema: |
 
       project-id: ${GCP_PROJECT_ID:edupulse-483220}
       location: ${GCP_REGION:us-central1}
