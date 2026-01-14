@@ -4,10 +4,13 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
+import java.time.Instant;
 import java.util.Objects;
 
 import static jakarta.persistence.CascadeType.*;
+import static jakarta.persistence.CascadeType.PERSIST;
 
 @Data
 @Entity
@@ -19,12 +22,21 @@ public class QuizResponse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    @ManyToOne(cascade = {PERSIST, DETACH, REFRESH, MERGE})
+    @JoinColumn(name = "choice_id")
     private QuestionOption choice;
 
     @ManyToOne(cascade = {PERSIST, DETACH, REFRESH, MERGE})
     @JoinColumn(name = "quiz_id")
     private Quiz quiz;
+
+    @Column(name = "attempt", nullable = false, updatable = false)
+    private Integer attempt = 1;
+
+    @CreationTimestamp
+    @Column(name = "created_at")
+    private Instant createdAt;
+
 
     public QuizResponse(QuestionOption choice) {
         this.choice = choice;

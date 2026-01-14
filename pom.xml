@@ -88,6 +88,7 @@
                 <configuration>
                     <image>
                         <name>${image.name}</name>
+                        <builder>paketobuildpacks/builder-jammy-base:latest</builder>
                         <env>
                             <BP_JVM_VERSION>21</BP_JVM_VERSION>
                         </env>

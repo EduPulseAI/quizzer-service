@@ -66,25 +66,30 @@ public class QuizService {
     }
 
     public QuizResponseDetails addQuestionChoice(Long quizId, @Valid QuizChoiceCreation choiceCreation) {
-        Quiz quiz = repository.findByIdWithResponses(quizId).orElseThrow(
-                () -> new QuizNotFoundException(quizId));
-        boolean anyMatch = quiz.getResponses().stream()
-          .anyMatch(r ->  r.getChoice().getQuestion().getId().equals(choiceCreation.questionId()));
+        // Find quiz
+        Quiz currentQuiz = repository.findByIdWithResponses(quizId)
+                .orElseThrow(() -> new QuizNotFoundException(quizId));
 
-        if (anyMatch) {
-            throw new QuizResponseExistsException(choiceCreation.questionId());
-        }
-        Question question = questionRepository.findById(choiceCreation.questionId()).orElseThrow(
-                () -> new QuestionNotFoundException(choiceCreation.questionId()));
-        Optional<QuestionOption> questionOption = question.getOptions().stream()
+        // Find question
+        Question targetQuestion = questionRepository.findById(choiceCreation.questionId())
+                .orElseThrow(() -> new QuestionNotFoundException(choiceCreation.questionId()));
+
+        // Find selected option
+        QuestionOption selectedOption = targetQuestion.getOptions().stream()
                 .filter(o -> o.getId().equals(choiceCreation.optionId()))
-                .findFirst();
-        if (questionOption.isEmpty()) {
-            throw new QuestionOptionNotFoundException(choiceCreation.optionId());
-        }
-        QuizResponse quizResponse = new QuizResponse(questionOption.get());
-        quiz.addResponse(quizResponse);
-        repository.save(quiz);
+                .findFirst().orElseThrow(() ->
+                        new QuestionOptionNotFoundException(choiceCreation.optionId())
+                );
+
+        // Find existing responses for question
+        int previousAttempts = (int) currentQuiz.getResponses().stream()
+                .filter(r -> r.getChoice().getQuestion().equals(targetQuestion))
+                .count();
+
+        QuizResponse quizResponse = new QuizResponse(selectedOption);
+        quizResponse.setAttempt(previousAttempts + 1);
+        currentQuiz.addResponse(quizResponse);
+        repository.save(currentQuiz);
 
         return mapper.toQuizResponseDetails(quizResponse);
     }

@@ -10,6 +10,16 @@ spring:
       hibernate:
         format_sql: false
         show_sql: false
+  ai.vertex.ai:
+    gemini:
+      chat:
+        options:
+          model: ${GEMINI_MODEL:gemini-2.5-flash}
+          response-mime-type: application/json
+      project-id: ${GCP_PROJECT_ID:edupulse-483220}
+      location: ${GCP_REGION:us-central1}
+      # Mount credentials file via volume in docker-compose
+      credentials-uri: ${VERTEX_AI_CREDENTIALS_URI:file:/app/config/gcp-credentials.json}
 server:
   port: 8080
 logging:
@@ -19,3 +29,7 @@ logging:
       catuns:
         edupulse:
           ingest: info
+    com:
+      evaitcs:
+        content:
+          quizzer: info

@@ -1,8 +1,12 @@
 package com.evaitcs.content.quizzer.config;
 
+import com.google.cloud.vertexai.VertexAI;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.model.vertexai.autoconfigure.gemini.VertexAiGeminiChatProperties;
 import org.springframework.ai.template.st.StTemplateRenderer;
+import org.springframework.ai.vertexai.gemini.VertexAiGeminiChatModel;
+import org.springframework.ai.vertexai.gemini.VertexAiGeminiChatOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,15 +30,7 @@ public class GeminiConfig {
 
     /**
      * Creates a PromptTemplate bean for question generation.
-     *
-     * The template supports the following placeholders:
-     * - {questionCount}: Number of questions to generate
-     * - {topic}: The subject area for question generation
-     * - {difficultyLevel}: Target difficulty (beginner, intermediate, advanced, mixed)
-     * - {skillTagsSection}: Optional section for specific skills/subtopics
-     * - {courseContextSection}: Optional section for course context (grade level, etc.)
-     * - {existingQuestionsSection}: Optional section listing existing questions to avoid duplicates
-     *
+
      * @return PromptTemplate configured with the question generation prompt
      * @throws IOException if the prompt template file cannot be read
      */

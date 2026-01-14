@@ -31,10 +31,12 @@ public interface QuizMapper {
 
     QuizDetails toDetails(Quiz entity);
 
-    @Mapping(target = "question", source = "choice.question.id")
+    @Mapping(target = "questionId", source = "choice.question.id")
     @Mapping(target = "choice", source = "choice.value")
-    @Mapping(target = "option", source = "choice.id")
+    @Mapping(target = "optionId", source = "choice.id")
     @Mapping(target = "correct", source = "choice.correct")
+    @Mapping(target = "attempt", source = "attempt")
+    @Mapping(target = "createdAt", source = "createdAt")
     QuizResponseDetails toQuizResponseDetails(QuizResponse responses);
 
     default List<QuestionPosition> toPosition(List<Question> questionsToShuffle) {
